@@ -9,189 +9,585 @@
   --navy:#172554;
   --blue:#2563eb;
   --orange:#f59e0b;
-  --bg:#f3f6fc;--ink:#172033}
-  
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(120deg,#172554,#2563eb);color:white;padding:22px 16px;text-align:center}
-header h1{margin:0 0 5px;font-size:clamp(23px,4vw,34px)}header p{margin:0;color:#dbeafe}
-main{max-width:1100px;margin:20px auto;padding:0 14px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.9fr);gap:18px}
-.panel{background:white;border-radius:16px;padding:16px;box-shadow:0 5px 18px #17255412}
-.board-wrap{position:relative;width:100%;max-width:760px;margin:auto}.board{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;position:relative}
-.cell{position:relative;aspect-ratio:1/1;border:1px solid #c5d9df;background:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:4px;min-width:0;z-index:1}
-.cell:nth-child(even){background:#a9ced9}.num{font-size:clamp(9px,1.5vw,14px);font-weight:800;color:#52717b;z-index:3}
-.mark{display:none}.board-overlay{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}.board-overlay path,.board-overlay line,.board-overlay circle{vector-effect:non-scaling-stroke}
-.pieces{display:flex;gap:2px;justify-content:center;flex-wrap:wrap}
-.piece{font-size:clamp(9px,1.5vw,13px);font-weight:800;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;color:white;border:2px solid white;box-shadow:0 1px 3px #0003}
-.p1{background:#2563eb}.p2{background:#e11d48}
-.cell.start{outline:2px solid #22c55e}.cell.finish{outline:2px solid #f59e0b}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:#475569;margin-top:12px}
-h2{font-size:19px;margin:0 0 12px}.players{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
-.player{padding:10px;border-radius:12px;background:#f1f5f9;border:2px solid transparent}.player.active{border-color:var(--blue);background:#eff6ff}
-.player strong{display:block}.player small{color:#64748b}
-.status{padding:10px 12px;border-radius:10px;background:#eff6ff;color:#1e3a8a;font-weight:650;margin:10px 0}
-.question{font-size:16px;font-weight:700;line-height:1.45;margin:12px 0}
-.answers{display:grid;gap:8px}.answer{border:1px solid #cbd5e1;background:white;padding:10px 12px;border-radius:10px;text-align:left;font:inherit;cursor:pointer}
-.answer:hover:not(:disabled){border-color:var(--blue);background:#eff6ff}.answer:disabled{cursor:default;opacity:.8}
-.answer.correct{background:#dcfce7;border-color:#16a34a}.answer.wrong{background:#fee2e2;border-color:#dc2626}
-button.primary{background:var(--blue);color:white;border:0;border-radius:10px;padding:11px 15px;font-weight:750;cursor:pointer}
-button.secondary{background:#e2e8f0;color:#1e293b;border:0;border-radius:10px;padding:10px 13px;font-weight:700;cursor:pointer}
-button:disabled{opacity:.45;cursor:not-allowed}
-.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
-.dice-area{display:flex;align-items:center;gap:8px}.die{font-size:48px;min-width:58px;height:58px;display:grid;place-items:center;background:#fff;border:2px solid #cbd5e1;border-radius:14px;box-shadow:0 3px 0 #cbd5e1}.die.rolling{animation:shake .12s infinite alternate}@keyframes shake{from{transform:rotate(-13deg) scale(.94)}to{transform:rotate(13deg) scale(1.06)}}.die-result{font-size:12px;font-weight:800;color:#475569;text-align:center;min-width:40px}
-.feedback{font-size:14px;line-height:1.45;margin-top:10px;min-height:42px;color:#475569}
-.rules{font-size:13px;color:#64748b;line-height:1.5;margin-top:14px}
-footer{text-align:center;color:#64748b;font-size:12px;padding:5px 12px 22px}
-@media(max-width:800px){main{grid-template-columns:1fr}.board{gap:3px}.cell{border-radius:6px;padding:3px}.piece{width:18px;height:18px}}
+  --bg:#f3f6fc;
+  --ink:#172033
+}
+*{
+  box-sizing:border-box
+}
+body{
+  margin:0;
+  font-family:system-ui,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--ink)
+}
+header{
+  background:linear-gradient(120deg,#172554,#2563eb);
+  color:white;
+  padding:22px 16px;
+  text-align:center
+}
+header h1{
+  margin:0 0 5px;
+  font-size:clamp(23px,4vw,34px)
+}
+header p{
+  margin:0;
+  color:#dbeafe
+}
+main{
+  max-width:1100px;
+  margin:20px auto;
+  padding:0 14px;
+  display:grid;
+  grid-template-columns:minmax(0,1.5fr) minmax(280px,.9fr);
+  gap:18px
+}
+.panel{
+  background:white;
+  border-radius:16px;
+  padding:16px;
+  box-shadow:0 5px 18px #17255412
+}
+.board-wrap{
+  position:relative;
+  width:100%;
+  max-width:760px;
+  margin:auto
+}
+.board{
+  display:grid;
+  grid-template-columns:repeat(10,minmax(0,1fr));
+  gap:2px;
+  position:relative
+}
+.cell{
+  position:relative;
+  aspect-ratio:1/1;
+  border:1px solid #c5d9df;
+  background:#fff;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:4px;
+  min-width:0;
+  z-index:1
+}
+.cell:nth-child(even){
+  background:#a9ced9
+}
+.num{
+  font-size:clamp(9px,1.5vw,14px);
+  font-weight:800;
+  color:#52717b;
+  z-index:3
+}
+.mark{
+  display:none
+}
+.board-overlay{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:2;
+  pointer-events:none;
+  overflow:visible
+}
+.board-overlay path,.board-overlay line,.board-overlay circle{
+  vector-effect:non-scaling-stroke
+}
+.pieces{
+  display:flex;
+  gap:2px;
+  justify-content:center;
+  flex-wrap:wrap
+}
+.piece{
+  font-size:clamp(9px,1.5vw,13px);
+  font-weight:800;
+  border-radius:50%;
+  width:22px;
+  height:22px;
+  display:grid;
+  place-items:center;
+  color:white;
+  border:2px solid white;
+  box-shadow:0 1px 3px #0003
+}
+.p1{
+  background:#2563eb
+}
+.p2{
+  background:#e11d48
+}
+.cell.start{
+  outline:2px solid #22c55e
+}
+.cell.finish{
+  outline:2px solid #f59e0b
+}
+.legend{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  font-size:13px;
+  color:#475569;
+  margin-top:12px
+}
+h2{
+  font-size:19px;
+  margin:0 0 12px
+}
+.players{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin-bottom:14px
+}
+.player{
+  padding:10px;
+  border-radius:12px;
+  background:#f1f5f9;
+  border:2px solid transparent
+}
+.player.active{
+  border-color:var(--blue);
+  background:#eff6ff
+}
+.player strong{
+  display:block
+}
+.player small{
+  color:#64748b
+}
+.status{
+  padding:10px 12px;
+  border-radius:10px;
+  background:#eff6ff;
+  color:#1e3a8a;
+  font-weight:650;
+  margin:10px 0
+}
+.question{
+  font-size:16px;
+  font-weight:700;
+  line-height:1.45;
+  margin:12px 0
+}
+.answers{
+  display:grid;
+  gap:8px
+}
+.answer{
+  border:1px solid #cbd5e1;
+  background:white;
+  padding:10px 12px;
+  border-radius:10px;
+  text-align:left;
+  font:inherit;
+  cursor:pointer
+}
+.answer:hover:not(:disabled){
+  border-color:var(--blue);
+  background:#eff6ff
+}
+.answer:disabled{
+  cursor:default;
+  opacity:.8
+}
+.answer.correct{
+  background:#dcfce7;
+  border-color:#16a34a
+}
+.answer.wrong{
+  background:#fee2e2;
+  border-color:#dc2626
+}
+button.primary{
+  background:var(--blue);
+  color:white;
+  border:0;
+  border-radius:10px;
+  padding:11px 15px;
+  font-weight:750;
+  cursor:pointer
+}
+button.secondary{
+  background:#e2e8f0;
+  color:#1e293b;
+  border:0;
+  border-radius:10px;
+  padding:10px 13px;
+  font-weight:700;
+  cursor:pointer
+}
+button:disabled{
+  opacity:.45;
+  cursor:not-allowed
+}
+.controls{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-top:12px
+}
+.dice-area{
+  display:flex;
+  align-items:center;
+  gap:8px
+}
+.die{
+  font-size:48px;
+  min-width:58px;
+  height:58px;
+  display:grid;
+  place-items:center;
+  background:#fff;
+  border:2px solid #cbd5e1;
+  border-radius:14px;
+  box-shadow:0 3px 0 #cbd5e1
+}
+.die.rolling{
+  animation:shake .12s infinite alternate
+}
+@keyframes shake{
+  from{
+    transform:rotate(-13deg) scale(.94)
+  }
+  to{
+    transform:rotate(13deg) scale(1.06)
+  }
+}
+.die-result{
+  font-size:12px;
+  font-weight:800;
+  color:#475569;
+  text-align:center;
+  min-width:40px
+}
+.feedback{
+  font-size:14px;
+  line-height:1.45;
+  margin-top:10px;
+  min-height:42px;
+  color:#475569
+}
+.rules{
+  font-size:13px;
+  color:#64748b;
+  line-height:1.5;
+  margin-top:14px
+}
+footer{
+  text-align:center;
+  color:#64748b;
+  font-size:12px;
+  padding:5px 12px 22px
+}
+@media(max-width:800px){
+  main{
+    grid-template-columns:1fr
+  }
+  .board{
+    gap:3px
+  }
+  .cell{
+    border-radius:6px;
+    padding:3px
+  }
+  .piece{
+    width:18px;
+    height:18px
+  }
+}
 </style>
 </head>
 <body>
-<header><h1>🐍 Ular Tangga Quiz</h1><p>Perjalanan sejarah Indonesia pada masa Orde Baru</p></header>
+<header>
+<h1>🐍 Ular Tangga Quiz</h1>
+<p>Perjalanan sejarah Indonesia pada masa Orde Baru</p>
+</header>
 <main>
 <section class="panel">
   <h2>Papan Permainan</h2>
-  <div class="board-wrap"><div class="board" id="board"></div><svg class="board-overlay" id="boardOverlay" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true"></svg></div>
-  <div class="legend"><span>🔵 Pemain 1</span><span>🔴 Pemain 2</span><span>🪜 Tangga = naik</span><span>🐍 Ular = turun</span></div>
+  <div class="board-wrap">
+<div class="board" id="board">
+</div>
+<svg class="board-overlay" id="boardOverlay" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+</svg>
+</div>
+  <div class="legend">
+<span>🔵 Pemain 1</span>
+<span>🔴 Pemain 2</span>
+<span>🪜 Tangga = naik</span>
+<span>🐍 Ular = turun</span>
+</div>
 </section>
 <section class="panel">
   <h2>Giliran Pemain</h2>
   <div class="players">
-    <div class="player active" id="pbox0"><strong>🔵 Pemain 1</strong><small id="p1pos">Kotak 1</small></div>
-    <div class="player" id="pbox1"><strong>🔴 Pemain 2</strong><small id="p2pos">Kotak 1</small></div>
+    <div class="player active" id="pbox0">
+<strong>🔵 Pemain 1</strong>
+<small id="p1pos">Kotak 1</small>
+</div>
+    <div class="player" id="pbox1">
+<strong>🔴 Pemain 2</strong>
+<small id="p2pos">Kotak 1</small>
+</div>
   </div>
   <div class="status" id="status">Pemain 1, jawab pertanyaan untuk membuka dadu!</div>
   <div id="quiz">
     <div class="question" id="question">Tekan “Mulai Game” untuk bermain.</div>
-    <div class="answers" id="answers"></div>
+    <div class="answers" id="answers">
+</div>
   </div>
   <div class="controls">
     <button class="primary" id="startBtn">Mulai Game</button>
-    <div class="dice-area"><div><div class="die" id="die">🎲</div><div class="die-result" id="dieResult">Belum diundi</div></div></div>
+    <div class="dice-area">
+<div>
+<div class="die" id="die">🎲</div>
+<div class="die-result" id="dieResult">Belum diundi</div>
+</div>
+</div>
     <button class="primary" id="rollBtn" disabled>Kocok Dadu</button>
   </div>
-  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <div class="feedback" id="feedback" aria-live="polite">
+</div>
   <button class="secondary" id="resetBtn">Ulangi Game</button>
-  <div class="rules"><b>Cara bermain:</b> Pemain harus menjawab satu pertanyaan. Jawaban benar membuka dadu; jawaban salah membuat pemain tetap di tempat dan giliran berpindah. Jika berhenti di tangga, pemain naik. Jika berhenti di ular, pemain turun. Papan dibuat berkelok seperti contoh, dengan nomor zig-zag. Pemain harus mencapai kotak 50 tepat untuk menang.</div>
+  <div class="rules">
+<b>Cara bermain:</b> Pemain harus menjawab satu pertanyaan. Jawaban benar membuka dadu; jawaban salah membuat pemain tetap di tempat dan giliran berpindah. Jika berhenti di tangga, pemain naik. Jika berhenti di ular, pemain turun. Papan dibuat berkelok seperti contoh, dengan nomor zig-zag. Pemain harus mencapai kotak 50 tepat untuk menang.</div>
 </section>
 </main>
 <footer>Quiz Sejarah • Materi Orde Baru • 2 pemain • 50 kotak</footer>
 <script>
 const questions = [
-{q:"Siapa presiden kedua Indonesia?",a:["Soekarno","Soeharto","B.J. Habibie"],correct:1},
-{q:"Apa kepanjangan dari Orba?",a:["Orde Baru","Organisasi Bangsa","Orde Bangsa"],correct:0},
-{q:"Berapa lama Orde Baru berlangsung?",a:["20 tahun","25 tahun","32 tahun"],correct:2},
-{q:"Apa kepanjangan Tritura?",a:["Tiga Tuntutan Rakyat","Tiga Tujuan Rakyat","Tiga Tuntutan Negara"],correct:0},
-{q:"Sebutkan tiga isi Tritura!",a:["Pembubaran PKI, perombakan Kabinet Dwikora, dan penurunan harga","Pemilu, pembangunan, dan pendidikan","Pembubaran DPR, penggantian presiden, dan kenaikan harga"],correct:0},
-{q:"Siapa yang memotori gerakan Tritura?",a:["Angkatan 45","Angkatan 66/KAMI","Golongan Karya"],correct:1},
-{q:"Apa kepanjangan KAMI?",a:["Kesatuan Aksi Mahasiswa Indonesia","Komite Angkatan Mahasiswa Indonesia","Kesatuan Anggota Masyarakat Indonesia"],correct:0},
-{q:"Kapan Supersemar dikeluarkan?",a:["17 Agustus 1945","11 Maret 1966","21 Mei 1998"],correct:1},
-{q:"Apa kepanjangan Supersemar?",a:["Surat Perintah Sebelas Maret","Surat Pemerintahan Sebelas Maret","Surat Peraturan Sebelas Maret"],correct:0},
-{q:"Siapa penerima mandat Supersemar?",a:["Jenderal Soedirman","Letnan Jenderal Soeharto","B.J. Habibie"],correct:1},
-{q:"Siapa yang mengeluarkan Supersemar?",a:["Presiden Soekarno","Soeharto","Mohammad Hatta"],correct:0},
-{q:"Apa tujuan dikeluarkannya Supersemar?",a:["Membentuk negara baru","Menjaga ketertiban, keamanan, dan stabilitas pemerintahan","Mengadakan pemilihan umum"],correct:1},
-{q:"Apa dasar ideologi pemerintahan Orde Baru?",a:["Liberalisme","Komunisme","Pancasila"],correct:2},
-{q:"Sistem pemerintahan apa yang diterapkan Orde Baru?",a:["Parlementer","Presidensial","Monarki"],correct:1},
-{q:"Apa bentuk pemerintahan Indonesia pada masa Orde Baru?",a:["Republik","Kerajaan","Federasi"],correct:0},
-{q:"Apa dasar konstitusi Indonesia pada masa Orde Baru?",a:["UUD 1945","UUD RIS","Konstitusi Belanda"],correct:0},
-{q:"Apa kepanjangan P4?",a:["Pedoman Penghayatan dan Pengamalan Pancasila","Program Pendidikan dan Pembangunan Pancasila","Persatuan Pedoman Pemerintahan Pancasila"],correct:0},
-{q:"Apa nama sistem politik pada masa Orde Baru?",a:["Demokrasi Liberal","Demokrasi Pancasila","Demokrasi Terpimpin"],correct:1},
-{q:"Apa yang dimaksud dengan Dwifungsi ABRI?",a:["Peran ABRI dalam bidang pertahanan dan pemerintahan","Peran ABRI dalam perdagangan dan pendidikan","Peran ABRI dalam bidang pertanian dan kesehatan"],correct:0},
-{q:"Sebutkan salah satu pembangunan infrastruktur pada masa Orde Baru!",a:["Jalan dan jembatan","Gedung kerajaan","Benteng kolonial"],correct:0},
-{q:"Pada tahun berapa Indonesia mencapai swasembada pangan?",a:["1975","1984","1998"],correct:1},
-{q:"Berapa tahun program wajib belajar pada masa Orde Baru?",a:["3 tahun","6 tahun","12 tahun"],correct:1},
-{q:"Apa kepanjangan KKN?",a:["Korupsi, Kolusi, dan Nepotisme","Kerja, Kegiatan, dan Nasionalisme","Keamanan, Ketertiban, dan Negara"],correct:0},
-{q:"Apa salah satu penyimpangan pada masa Orde Baru?",a:["Pembatasan kebebasan berpendapat","Kebebasan pers sepenuhnya","Pemerintahan tanpa presiden"],correct:0},
-{q:"Apa penyebab utama krisis yang mengguncang Orde Baru pada 1997?",a:["Krisis moneter","Krisis pendidikan","Krisis budaya"],correct:0},
-{q:"Apa dampak krisis ekonomi terhadap nilai rupiah?",a:["Nilai rupiah meningkat drastis","Nilai tukar rupiah turun drastis","Nilai rupiah tidak berubah"],correct:1},
-{q:"Siapa yang banyak melakukan demonstrasi pada tahun 1998?",a:["Petani","Mahasiswa","Pedagang"],correct:1},
-{q:"Apa nama tragedi yang terjadi pada Mei 1998?",a:["Tragedi Trisakti","Bandung Lautan Api","Peristiwa Rengasdengklok"],correct:0},
-{q:"Kapan Soeharto mengundurkan diri?",a:["11 Maret 1966","17 Agustus 1945","21 Mei 1998"],correct:2},
-{q:"Apa nama masa setelah berakhirnya Orde Baru?",a:["Masa Demokrasi Terpimpin","Masa Reformasi","Masa Kolonial"],correct:1}
-];
-
-const ladders = {3:11,8:16,15:25,22:34};
-const snakes = {14:5,27:18,36:24,44:31,49:38};
+{
+  q:"Siapa presiden kedua Indonesia?",a:["Soekarno","Soeharto","B.J. Habibie"],correct:1
+},
+{
+  q:"Apa kepanjangan dari Orba?",a:["Orde Baru","Organisasi Bangsa","Orde Bangsa"],correct:0
+},
+{
+  q:"Berapa lama Orde Baru berlangsung?",a:["20 tahun","25 tahun","32 tahun"],correct:2
+},
+{
+  q:"Apa kepanjangan Tritura?",a:["Tiga Tuntutan Rakyat","Tiga Tujuan Rakyat","Tiga Tuntutan Negara"],correct:0
+},
+{
+  q:"Sebutkan tiga isi Tritura!",a:["Pembubaran PKI, perombakan Kabinet Dwikora, dan penurunan harga","Pemilu, pembangunan, dan pendidikan","Pembubaran DPR, penggantian presiden, dan kenaikan harga"],correct:0
+},
+{
+  q:"Siapa yang memotori gerakan Tritura?",a:["Angkatan 45","Angkatan 66/KAMI","Golongan Karya"],correct:1
+},
+{
+  q:"Apa kepanjangan KAMI?",a:["Kesatuan Aksi Mahasiswa Indonesia","Komite Angkatan Mahasiswa Indonesia","Kesatuan Anggota Masyarakat Indonesia"],correct:0
+},
+{
+  q:"Kapan Supersemar dikeluarkan?",a:["17 Agustus 1945","11 Maret 1966","21 Mei 1998"],correct:1
+},
+{
+  q:"Apa kepanjangan Supersemar?",a:["Surat Perintah Sebelas Maret","Surat Pemerintahan Sebelas Maret","Surat Peraturan Sebelas Maret"],correct:0
+},
+{
+  q:"Siapa penerima mandat Supersemar?",a:["Jenderal Soedirman","Letnan Jenderal Soeharto","B.J. Habibie"],correct:1
+},
+{
+  q:"Siapa yang mengeluarkan Supersemar?",a:["Presiden Soekarno","Soeharto","Mohammad Hatta"],correct:0
+},
+{
+  q:"Apa tujuan dikeluarkannya Supersemar?",a:["Membentuk negara baru","Menjaga ketertiban, keamanan, dan stabilitas pemerintahan","Mengadakan pemilihan umum"],correct:1
+},
+{
+  q:"Apa dasar ideologi pemerintahan Orde Baru?",a:["Liberalisme","Komunisme","Pancasila"],correct:2
+},
+{
+  q:"Sistem pemerintahan apa yang diterapkan Orde Baru?",a:["Parlementer","Presidensial","Monarki"],correct:1
+},
+{
+  q:"Apa bentuk pemerintahan Indonesia pada masa Orde Baru?",a:["Republik","Kerajaan","Federasi"],correct:0
+},
+{
+  q:"Apa dasar konstitusi Indonesia pada masa Orde Baru?",a:["UUD 1945","UUD RIS","Konstitusi Belanda"],correct:0
+},
+{
+  q:"Apa kepanjangan P4?",a:["Pedoman Penghayatan dan Pengamalan Pancasila","Program Pendidikan dan Pembangunan Pancasila","Persatuan Pedoman Pemerintahan Pancasila"],correct:0
+},
+{
+  q:"Apa nama sistem politik pada masa Orde Baru?",a:["Demokrasi Liberal","Demokrasi Pancasila","Demokrasi Terpimpin"],correct:1
+},
+{
+  q:"Apa yang dimaksud dengan Dwifungsi ABRI?",a:["Peran ABRI dalam bidang pertahanan dan pemerintahan","Peran ABRI dalam perdagangan dan pendidikan","Peran ABRI dalam bidang pertanian dan kesehatan"],correct:0
+},
+{
+  q:"Sebutkan salah satu pembangunan infrastruktur pada masa Orde Baru!",a:["Jalan dan jembatan","Gedung kerajaan","Benteng kolonial"],correct:0
+},
+{
+  q:"Pada tahun berapa Indonesia mencapai swasembada pangan?",a:["1975","1984","1998"],correct:1
+},
+{
+  q:"Berapa tahun program wajib belajar pada masa Orde Baru?",a:["3 tahun","6 tahun","12 tahun"],correct:1
+},
+{
+  q:"Apa kepanjangan KKN?",a:["Korupsi, Kolusi, dan Nepotisme","Kerja, Kegiatan, dan Nasionalisme","Keamanan, Ketertiban, dan Negara"],correct:0
+},
+{
+  q:"Apa salah satu penyimpangan pada masa Orde Baru?",a:["Pembatasan kebebasan berpendapat","Kebebasan pers sepenuhnya","Pemerintahan tanpa presiden"],correct:0
+},
+{
+  q:"Apa penyebab utama krisis yang mengguncang Orde Baru pada 1997?",a:["Krisis moneter","Krisis pendidikan","Krisis budaya"],correct:0
+},
+{
+  q:"Apa dampak krisis ekonomi terhadap nilai rupiah?",a:["Nilai rupiah meningkat drastis","Nilai tukar rupiah turun drastis","Nilai rupiah tidak berubah"],correct:1
+},
+{
+  q:"Siapa yang banyak melakukan demonstrasi pada tahun 1998?",a:["Petani","Mahasiswa","Pedagang"],correct:1
+},
+{
+  q:"Apa nama tragedi yang terjadi pada Mei 1998?",a:["Tragedi Trisakti","Bandung Lautan Api","Peristiwa Rengasdengklok"],correct:0
+},
+{
+  q:"Kapan Soeharto mengundurkan diri?",a:["11 Maret 1966","17 Agustus 1945","21 Mei 1998"],correct:2
+},
+{
+  q:"Apa nama masa setelah berakhirnya Orde Baru?",a:["Masa Demokrasi Terpimpin","Masa Reformasi","Masa Kolonial"],correct:1
+}];
+const ladders = {
+  3:11,8:16,15:25,22:34
+};
+const snakes = {
+  14:5,27:18,36:24,44:31,49:38
+};
 let positions=[1,1], current=0, activeQuestion=null, used=[], gameStarted=false, gameOver=false, canRoll=false;
 const $=id=>document.getElementById(id);
 const board=$("board");
 function cellNumberAt(index){
- const rowFromTop=Math.floor(index/10), col=index%10, rowFromBottom=4-rowFromTop;
- return rowFromBottom%2===0 ? rowFromBottom*10+col+1 : rowFromBottom*10+(10-col);
+  const rowFromTop=Math.floor(index/10), col=index%10, rowFromBottom=4-rowFromTop;
+  return rowFromBottom%2===0 ? rowFromBottom*10+col+1 : rowFromBottom*10+(10-col);
 }
 function cellPoint(n){
- const row=Math.floor((n-1)/10), offset=(n-1)%10;
- const col=row%2===0?offset:9-offset;
- return {x:col*100+50,y:(4-row)*100+50};
+  const row=Math.floor((n-1)/10), offset=(n-1)%10;
+  const col=row%2===0?offset:9-offset;
+  return {
+    x:col*100+50,y:(4-row)*100+50
+  };
 }
 function ladderSvg(from,to,color){
- const a=cellPoint(from),b=cellPoint(to),dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy),px=-dy/len*13,py=dx/len*13;
- let out=`<line x1="${a.x+px}" y1="${a.y+py}" x2="${b.x+px}" y2="${b.y+py}" stroke="${color}" stroke-width="8" stroke-linecap="round"/><line x1="${a.x-px}" y1="${a.y-py}" x2="${b.x-px}" y2="${b.y-py}" stroke="${color}" stroke-width="8" stroke-linecap="round"/>`;
- const rungs=Math.max(4,Math.floor(len/38));
- for(let i=1;i<rungs;i++){const t=i/rungs,x=a.x+dx*t,y=a.y+dy*t;out+=`<line x1="${x+px}" y1="${y+py}" x2="${x-px}" y2="${y-py}" stroke="${color}" stroke-width="6" stroke-linecap="round"/>`;}
- return out;
+  const a=cellPoint(from),b=cellPoint(to),dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy),px=-dy/len*13,py=dx/len*13;
+  let out=`<line x1="${a.x+px}" y1="${a.y+py}" x2="${b.x+px}" y2="${b.y+py}" stroke="${color}" stroke-width="8" stroke-linecap="round"/>
+<line x1="${a.x-px}" y1="${a.y-py}" x2="${b.x-px}" y2="${b.y-py}" stroke="${color}" stroke-width="8" stroke-linecap="round"/>`;
+  const rungs=Math.max(4,Math.floor(len/38));
+  for(let i=1;i<rungs;i++){
+    const t=i/rungs,x=a.x+dx*t,y=a.y+dy*t;
+    out+=`<line x1="${x+px}" y1="${y+py}" x2="${x-px}" y2="${y-py}" stroke="${color}" stroke-width="6" stroke-linecap="round"/>`;
+  }
+  return out;
 }
 function snakeSvg(from,to,color){
- const a=cellPoint(from),b=cellPoint(to),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
- const bend=((from+to)%2?1:-1)*55;
- return `<path d="M ${a.x} ${a.y} C ${a.x+bend} ${a.y-55}, ${mx-bend} ${my+65}, ${mx} ${my} S ${b.x-bend} ${b.y-55}, ${b.x} ${b.y}" fill="none" stroke="${color}" stroke-width="17" stroke-linecap="round" opacity=".92"/><circle cx="${a.x}" cy="${a.y}" r="15" fill="${color}" stroke="#fff" stroke-width="3"/><circle cx="${a.x+5}" cy="${a.y-4}" r="3.5" fill="#fff"/><circle cx="${a.x+6}" cy="${a.y-4}" r="1.7" fill="#172033"/>`;
+  const a=cellPoint(from),b=cellPoint(to),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+  const bend=((from+to)%2?1:-1)*55;
+  return `<path d="M ${a.x} ${a.y} C ${a.x+bend} ${a.y-55}, ${mx-bend} ${my+65}, ${mx} ${my} S ${b.x-bend} ${b.y-55}, ${b.x} ${b.y}" fill="none" stroke="${color}" stroke-width="17" stroke-linecap="round" opacity=".92"/>
+<circle cx="${a.x}" cy="${a.y}" r="15" fill="${color}" stroke="#fff" stroke-width="3"/>
+<circle cx="${a.x+5}" cy="${a.y-4}" r="3.5" fill="#fff"/>
+<circle cx="${a.x+6}" cy="${a.y-4}" r="1.7" fill="#172033"/>`;
 }
 function drawBoard(){
- board.innerHTML="";
- for(let i=0;i<50;i++){
-  const n=cellNumberAt(i),el=document.createElement("div");
-  el.className="cell"+(n===1?" start":"")+(n===50?" finish":"");el.id="cell"+n;
-  el.innerHTML=`<span class="num">${n}</span><span class="mark"></span><div class="pieces" id="pieces${n}"></div>`;
-  board.appendChild(el);
- }
- let art="";
- Object.entries(ladders).forEach(([a,b])=>art+=ladderSvg(+a,b,"#b66a2d"));
- Object.entries(snakes).forEach(([a,b],i)=>art+=snakeSvg(+a,b,["#e3a52c","#e06b45","#7d5aa6","#d89b32","#3c9b9b"][i]));
- $("boardOverlay").innerHTML=art;
- renderPieces();
+  board.innerHTML="";
+  for(let i=0;i<50;i++){
+    const n=cellNumberAt(i),el=document.createElement("div");
+    el.className="cell"+(n===1?" start":"")+(n===50?" finish":"");
+    el.id="cell"+n;
+    el.innerHTML=`<span class="num">${n}</span>
+<span class="mark">
+</span>
+<div class="pieces" id="pieces${n}">
+</div>`;
+    board.appendChild(el);
+  }
+  let art="";
+  Object.entries(ladders).forEach(([a,b])=>art+=ladderSvg(+a,b,"#b66a2d"));
+  Object.entries(snakes).forEach(([a,b],i)=>art+=snakeSvg(+a,b,["#e3a52c","#e06b45","#7d5aa6","#d89b32","#3c9b9b"][i]));
+  $("boardOverlay").innerHTML=art;
+  renderPieces();
 }
 function renderPieces(){
- for(let n=1;n<=50;n++)$("pieces"+n).innerHTML="";
- positions.forEach((pos,i)=>{const p=document.createElement("span");p.className="piece "+(i===0?"p1":"p2");p.textContent=i===0?"1":"2";$("pieces"+pos).appendChild(p);});
- $("p1pos").textContent="Kotak "+positions[0];$("p2pos").textContent="Kotak "+positions[1];
- $("pbox0").classList.toggle("active",current===0&&!gameOver);$("pbox1").classList.toggle("active",current===1&&!gameOver);
+  for(let n=1;n<=50;n++)$("pieces"+n).innerHTML="";
+  positions.forEach((pos,i)=>{
+    const p=document.createElement("span");p.className="piece "+(i===0?"p1":"p2");p.textContent=i===0?"1":"2";$("pieces"+pos).appendChild(p);
+  });
+  $("p1pos").textContent="Kotak "+positions[0];$("p2pos").textContent="Kotak "+positions[1];
+  $("pbox0").classList.toggle("active",current===0&&!gameOver);$("pbox1").classList.toggle("active",current===1&&!gameOver);
 }
-function setStatus(t){$("status").textContent=t;}
-function nextTurn(){current=1-current;renderPieces();if(!gameOver){setStatus(`Giliran Pemain ${current+1}. Jawab pertanyaan untuk membuka dadu!`);loadQuestion();}}
+function setStatus(t){
+  $("status").textContent=t;
+}
+function nextTurn(){
+  current=1-current;renderPieces();if(!gameOver){
+    setStatus(`Giliran Pemain ${current+1}. Jawab pertanyaan untuk membuka dadu!`);loadQuestion();
+  }
+}
 function loadQuestion(){
- if(!gameStarted||gameOver)return;
- if(used.length===questions.length)used=[];
- let available=questions.map((_,i)=>i).filter(i=>!used.includes(i));
- let idx=available[Math.floor(Math.random()*available.length)];used.push(idx);activeQuestion=questions[idx];canRoll=false;
- $("question").textContent=activeQuestion.q;$("answers").innerHTML="";
- activeQuestion.a.forEach((answer,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+answer;b.onclick=()=>answerQuestion(i,b);$("answers").appendChild(b);});
- $("rollBtn").disabled=true;$("die").textContent="🎲";$("feedback").textContent="";
+  if(!gameStarted||gameOver)return;
+  if(used.length===questions.length)used=[];
+  let available=questions.map((_,i)=>i).filter(i=>!used.includes(i));
+  let idx=available[Math.floor(Math.random()*available.length)];used.push(idx);activeQuestion=questions[idx];canRoll=false;
+  $("question").textContent=activeQuestion.q;$("answers").innerHTML="";
+  activeQuestion.a.forEach((answer,i)=>{
+    const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+answer;b.onclick=()=>answerQuestion(i,b);$("answers").appendChild(b);
+  });
+  $("rollBtn").disabled=true;$("die").textContent="🎲";$("feedback").textContent="";
 }
 function answerQuestion(choice,button){
- if(!activeQuestion||canRoll||gameOver)return;
- const buttons=[...$("answers").children];buttons.forEach(b=>b.disabled=true);
- const correct=choice===activeQuestion.correct;
- buttons[activeQuestion.correct].classList.add("correct");
- if(correct){canRoll=true;setStatus("Benar! Kamu boleh mengocok dadu.");$("feedback").textContent="Jawaban kamu benar. Tekan tombol Kocok Dadu untuk maju.";$("rollBtn").disabled=false;}
- else{button.classList.add("wrong");setStatus("Jawaban belum tepat. Posisi tidak berubah.");$("feedback").textContent="Jawaban yang benar: "+activeQuestion.a[activeQuestion.correct]+". Giliran berpindah ke pemain berikutnya.";$("rollBtn").disabled=true;setTimeout(()=>nextTurn(),1400);}
+  if(!activeQuestion||canRoll||gameOver)return;
+  const buttons=[...$("answers").children];buttons.forEach(b=>b.disabled=true);
+  const correct=choice===activeQuestion.correct;
+  buttons[activeQuestion.correct].classList.add("correct");
+  if(correct){
+    canRoll=true;setStatus("Benar! Kamu boleh mengocok dadu.");$("feedback").textContent="Jawaban kamu benar. Tekan tombol Kocok Dadu untuk maju.";$("rollBtn").disabled=false;
+  }
+  else{
+    button.classList.add("wrong");setStatus("Jawaban belum tepat. Posisi tidak berubah.");$("feedback").textContent="Jawaban yang benar: "+activeQuestion.a[activeQuestion.correct]+". Giliran berpindah ke pemain berikutnya.";$("rollBtn").disabled=true;setTimeout(()=>nextTurn(),1400);
+  }
 }
 function rollDice(){
- if(!canRoll||gameOver)return;
- canRoll=false;$("rollBtn").disabled=true;
- const roll=Math.floor(Math.random()*6)+1;
- const faces=["⚀","⚁","⚂","⚃","⚄","⚅"];
- $("die").classList.add("rolling");$("dieResult").textContent="Mengocok...";
- let ticks=0;const spin=setInterval(()=>{$("die").textContent=faces[Math.floor(Math.random()*6)];ticks++;if(ticks>=10){clearInterval(spin);$("die").classList.remove("rolling");$("die").textContent=faces[roll-1];$("dieResult").textContent="Angka "+roll;}},90);
- setTimeout(()=>{const old=positions[current], target=old+roll;
- if(target>50){$("feedback").textContent=`Mendapat ${roll}. Perlu angka tepat untuk mencapai kotak 50, jadi tetap di kotak ${old}.`;setTimeout(nextTurn,1600);return;}
- positions[current]=target;let message=`Pemain ${current+1} mendapat ${roll} dan maju ke kotak ${target}.`;
- if(ladders[target]){positions[current]=ladders[target];message+=` Naik tangga ke kotak ${ladders[target]}! 🪜`;}
- else if(snakes[target]){positions[current]=snakes[target];message+=` Terkena ular dan turun ke kotak ${snakes[target]}. 🐍`;}
- renderPieces();
- if(positions[current]===50){gameOver=true;setStatus(`Pemain ${current+1} menang! 🎉`);$("question").textContent=`Selamat, Pemain ${current+1}! Kamu berhasil mencapai kotak 50.`;$("answers").innerHTML="";$("feedback").textContent=message;$("rollBtn").disabled=true;$("startBtn").disabled=true;renderPieces();return;}
- $("feedback").textContent=message;setStatus(`Pemain ${current+1} selesai bergerak. Giliran berikutnya sebentar lagi...`);setTimeout(nextTurn,1900);
- },950);
+  if(!canRoll||gameOver)return;
+  canRoll=false;$("rollBtn").disabled=true;
+  const roll=Math.floor(Math.random()*6)+1;
+  const faces=["⚀","⚁","⚂","⚃","⚄","⚅"];
+  $("die").classList.add("rolling");$("dieResult").textContent="Mengocok...";
+  let ticks=0;const spin=setInterval(()=>{
+    $("die").textContent=faces[Math.floor(Math.random()*6)];ticks++;if(ticks>=10){
+      clearInterval(spin);$("die").classList.remove("rolling");$("die").textContent=faces[roll-1];$("dieResult").textContent="Angka "+roll;
+    }
+  },
+  90);
+  setTimeout(()=>{
+    const old=positions[current], target=old+roll;
+    if(target>50){
+      $("feedback").textContent=`Mendapat ${roll}. Perlu angka tepat untuk mencapai kotak 50, jadi tetap di kotak ${old}.`;setTimeout(nextTurn,1600);return;
+    }
+    positions[current]=target;let message=`Pemain ${current+1} mendapat ${roll} dan maju ke kotak ${target}.`;
+    if(ladders[target]){
+      positions[current]=ladders[target];message+=` Naik tangga ke kotak ${ladders[target]}! 🪜`;
+    }
+    else if(snakes[target]){
+      positions[current]=snakes[target];message+=` Terkena ular dan turun ke kotak ${snakes[target]}. 🐍`;
+    }
+    renderPieces();
+    if(positions[current]===50){
+      gameOver=true;setStatus(`Pemain ${current+1} menang! 🎉`);$("question").textContent=`Selamat, Pemain ${current+1}! Kamu berhasil mencapai kotak 50.`;$("answers").innerHTML="";$("feedback").textContent=message;$("rollBtn").disabled=true;$("startBtn").disabled=true;renderPieces();return;
+    }
+    $("feedback").textContent=message;setStatus(`Pemain ${current+1} selesai bergerak. Giliran berikutnya sebentar lagi...`);setTimeout(nextTurn,1900);
+  },
+  950);
 }
-function startGame(){if(gameStarted)return;gameStarted=true;$("startBtn").disabled=true;setStatus("Pemain 1, jawab pertanyaan untuk membuka dadu!");loadQuestion();}
-function resetGame(){positions=[1,1];current=0;activeQuestion=null;used=[];gameStarted=false;gameOver=false;canRoll=false;$("startBtn").disabled=false;$("rollBtn").disabled=true;$("die").textContent="🎲";$("die").classList.remove("rolling");$("dieResult").textContent="Belum diundi";$("question").textContent="Tekan “Mulai Game” untuk bermain.";$("answers").innerHTML="";$("feedback").textContent="";setStatus("Pemain 1, jawab pertanyaan untuk membuka dadu!");renderPieces();}
+function startGame(){
+  if(gameStarted)return;gameStarted=true;$("startBtn").disabled=true;setStatus("Pemain 1, jawab pertanyaan untuk membuka dadu!");loadQuestion();
+}
+function resetGame(){
+  positions=[1,1];current=0;activeQuestion=null;used=[];gameStarted=false;gameOver=false;canRoll=false;$("startBtn").disabled=false;$("rollBtn").disabled=true;$("die").textContent="🎲";$("die").classList.remove("rolling");$("dieResult").textContent="Belum diundi";$("question").textContent="Tekan “Mulai Game” untuk bermain.";$("answers").innerHTML="";$("feedback").textContent="";setStatus("Pemain 1, jawab pertanyaan untuk membuka dadu!");renderPieces();
+}
 $("startBtn").onclick=startGame;$("rollBtn").onclick=rollDice;$("resetBtn").onclick=resetGame;
 drawBoard();
 </script>
